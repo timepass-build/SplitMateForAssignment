@@ -28,7 +28,6 @@ Users can create groups, add members, and record expenses. The application autom
 - HTML – Creates the structure of the website.
 - CSS – Provides styling and responsive layouts.
 - JavaScript – Handles calculations, user interactions, and data management.
-- LocalStorage – Stores group and expense data in the browser.
 
 ## How to Run the Project
 
