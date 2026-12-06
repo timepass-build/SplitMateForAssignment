@@ -6,6 +6,10 @@ SplitMate is a simple web application that helps friends, roommates, and groups 
 
 Users can create groups, add members, and record expenses. The application automatically calculates individual balances and suggests payments to settle outstanding amounts.
 
+## Website Preview
+
+![SplitMate Website Preview](preview.png)
+
 ## Features
 
 - Create and manage multiple groups.
@@ -30,7 +34,7 @@ Users can create groups, add members, and record expenses. The application autom
 
 1. Download or clone the project repository.
 2. Open the project folder.
-3. Open the index.html file in a web browser.
+3. Open the `index.html` file in a web browser.
 4. Create a new group and add members.
 5. Start recording and splitting expenses.
 
