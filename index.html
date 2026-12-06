@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SplitMate | Shared expenses</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+    <nav>
+        <strong id="logo">SplitMate</strong>
+        <button id="newGroup">+ New group</button>
+    </nav>
+</header>
+<main>
+    <p id="warning" role="alert" hidden>Storage is unavailable. Changes may be lost when you close this page.</p>
+    <label for="groups">My groups</label>
+    <div class="heading">
+        <select id="groups"></select>
+        <button class="primary" id="addExpense">+ Add expense</button>
+    </div>
+    <div id="people">
+        <div id="avatars"></div>
+        <span id="count"></span>
+        <button id="manage">Manage members</button>
+    </div>
+
+    <section id="summary" aria-label="Group totals">
+        <div>Total spent<strong id="total"></strong></div>
+        <div>Average per person<strong id="average"></strong></div>
+    </section>
+
+    <div id="dashboard">
+        <section>
+            <div class="heading">
+                <h1>Expenses</h1>
+                <select id="filter" aria-label="Filter by payer"></select>
+            </div>
+            <div id="expenses"></div>
+        </section>
+        <section>
+            <h2>Balances</h2>
+            <div id="balances"></div>
+            <h3>Suggested payment</h3>
+            <p id="suggestion" aria-live="polite"></p>
+            <button id="settle">Mark as settled</button>
+            <button id="undo">Undo last payment</button>
+        </section>
+    </div>
+    <footer>Saved in this browser · All amounts in USD</footer>
+</main>
+
+<dialog id="groupDialog">
+    <form id="groupForm">
+        <h2>New group</h2>
+        <label>Group name<input id="groupName" required maxlength="40" placeholder="Weekend trip"></label>
+        <button class="primary">Create group</button>
+        <button type="button" class="close">Cancel</button>
+    </form>
+</dialog>
+
+<dialog id="memberDialog">
+    <h2>Group members</h2>
+    <div id="members"></div>
+    <form id="memberForm">
+        <label>Member name<input id="memberName" required maxlength="24"></label>
+        <button class="primary">Add member</button>
+        <button type="button" class="close">Done</button>
+    </form>
+</dialog>
+
+<dialog id="expenseDialog">
+    <form id="expenseForm">
+        <h2 id="formTitle">Add expense</h2>
+        <label>Description<input id="description" required maxlength="60" placeholder="Dinner"></label>
+        <label>Amount ($)<input id="amount" type="number" min="0.01" max="9999999" step="0.01" required></label>
+        <label>Paid by<select id="payer"></select></label>
+        <fieldset>
+            <legend>Split equally between</legend>
+            <div id="participants"></div>
+        </fieldset>
+        <button class="primary">Save expense</button>
+        <button type="button" class="close">Cancel</button>
+        <button type="button" id="removeExpense">Delete expense</button>
+    </form>
+</dialog>
+</body>
+</html>
